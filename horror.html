@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Horror Places</title>
+
+<style>
+body{
+  background:black;
+  color:white;
+  font-family:Arial;
+}
+h1{
+  text-align:center;
+  color:red;
+  padding:20px;
+}
+
+/* PLACE BOX */
+.place{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#222;
+  margin:15px;
+  padding:15px;
+  border:1px solid red;
+  cursor:pointer;
+}
+
+/* TEXT */
+.place span{
+  font-size:18px;
+}
+
+/* IMAGE RIGHT SIDE */
+.place img{
+  width:200px;
+  height:120px;
+  object-fit:cover;
+  border:2px solid #550000;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .place{
+    flex-direction:column;
+  }
+  .place img{
+    width:100%;
+    margin-top:10px;
+  }
+}
+</style>
+
+<script>
+function warning(){
+  alert("⚠ Horror Place – Visit Carefully!");
+}
+</script>
+</head>
+
+<body>
+
+<h1>👻 Horror Places</h1>
+<a href="index.html">← Back to Home</a>
+<div class="place" onclick="warning()">
+  <span>:Dow Hill Forest</span>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYjFG33aEaZqMkzjiUixLhX4JxOITdrkHN_g&s">
+</div>
+
+<div class="place" onclick="warning()">
+  <span>:Bhangarh Fort</span>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGJm45AaZBFJUb4pDgCVuhYYcxLS7Z9Z3ODA&s">
+</div>
+
+<div class="place" onclick="warning()">
+  <span>:Dumas Beach</span>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv2QXZU3arTpsEHwv1jzpLGvQCbZC_szWcVg&s">
+</div>
+
+</body>
+</html>

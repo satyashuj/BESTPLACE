@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Now – Explore Bharat</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#eef2f3;}
+
+/* HEADER */
+header{
+  background:#0f2027;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+
+/* SEARCH */
+.search{
+  text-align:center;
+  padding:20px;
+}
+.search input{
+  width:80%;
+  max-width:400px;
+  padding:12px;
+  font-size:16px;
+}
+
+/* FILTER */
+.filters{
+  text-align:center;
+  padding:10px;
+}
+select{
+  padding:10px;
+  margin:5px;
+}
+
+/* CARDS */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  padding:20px;
+}
+.card{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.card h3{color:#0f2027;}
+.card button{
+  margin-top:10px;
+  padding:8px;
+  width:100%;
+  background:#f9b208;
+  border:none;
+  cursor:pointer;
+}
+
+/* HORROR */
+.horror{
+  background:black;
+  color:red;
+  text-align:center;
+  padding:20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+  background:#0f2027;
+  color:white;
+  text-align:center;
+  padding:12px;
+}
+</style>
+
+<script>
+function searchPlace(){
+  let v=document.getElementById("search").value;
+  alert("Searching: " + v);
+}
+
+function loadState(){
+  document.getElementById("state").innerHTML=
+  "<option>Uttar Pradesh</option><option>Rajasthan</option>";
+}
+
+function loadCity(){
+  document.getElementById("city").innerHTML=
+  "<option>Varanasi</option><option>Jaipur</option>";
+}
+
+function viewPlace(name){
+  alert("Exploring: " + name);
+}
+
+function horrorSound(){
+  let a=new Audio("https://www.soundjay.com/horror/sounds/horror-2.mp3");
+  a.play();
+}
+</script>
+</head>
+
+<body>
+
+<header>
+  <h1>Explore Places</h1>
+  <p>Choose • Search • Explore</p>
+</header>
+
+<!-- SEARCH -->
+<div class="search">
+  <input type="text" id="search" placeholder="Search Mandir, Fort, River, Horror Place">
+  <br><br>
+  <button onclick="searchPlace()">Search</button>
+</div>
+
+<!-- COUNTRY STATE CITY -->
+<div class="filters">
+  <select onchange="loadState()">
+    <option>Select Country</option>
+    <option>India</option>
+  </select>
+
+  <select id="state" onchange="loadCity()">
+    <option>Select State</option>
+  </select>
+
+  <select id="city">
+    <option>Select City</option>
+  </select>
+</div>
+
+<!-- PLACES -->
+<div class="container">
+
+  <div class="card">
+    <h3>Ram Mandir</h3>
+    <p>Ayodhya – Famous Mandir</p>
+    <button onclick="viewPlace('Ram Mandir')">View</button>
+  </div>
+
+  <div class="card">
+    <h3>Kashi Vishwanath</h3>
+    <p>Varanasi – Old Mandir</p>
+    <button onclick="viewPlace('Kashi Vishwanath')">View</button>
+  </div>
+
+  <div class="card">
+    <h3>Bhangarh Fort</h3>
+    <p>Rajasthan – Horror Fort</p>
+    <button onclick="viewPlace('Bhangarh Fort')">View</button>
+  </div>
+
+  <div class="card">
+    <h3>Ganga River</h3>
+    <p>Varanasi – Holy River</p>
+    <button onclick="viewPlace('Ganga River')">View</button>
+  </div>
+
+</div>
+
+<!-- HORROR EFFECT -->
+<div class="horror" onclick="horrorSound()">
+  👻 Click for Horror Sound Experience
+</div>
+
+<footer>
+  © 2025 Explore Bharat
+</footer>
+
+</body>
+</html>

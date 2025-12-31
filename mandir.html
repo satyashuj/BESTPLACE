@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>भारत के प्रसिद्ध मंदिर</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#fff7e6;}
+
+header{
+  background:#8e3200;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+.mandir{
+  display:flex;
+  flex-wrap:wrap;
+  background:white;
+  margin:15px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  cursor:pointer;
+}
+
+.mandir .info{
+  flex:1;
+  padding:15px;
+}
+
+.mandir h3{
+  color:#8e3200;
+  margin-bottom:8px;
+}
+
+.mandir p{
+  font-size:14px;
+  line-height:1.6;
+}
+
+.mandir img{
+  width:300px;
+  height:220px;
+  object-fit:cover;
+}
+
+.section-title{
+  background:#f3a712;
+  padding:12px;
+  margin:15px;
+  font-weight:bold;
+  border-radius:8px;
+}
+
+@media(max-width:768px){
+  .mandir{flex-direction:column;}
+  .mandir img{width:100%;}
+}
+</style>
+
+<script>
+function info(name){
+  alert("आपने चुना: " + name);
+}
+</script>
+
+</head>
+<body>
+
+<header>
+  <h1>भारत के प्रसिद्ध मंदिर</h1>
+  <p>प्राचीन • आधुनिक • ज्योतिर्लिंग</p>
+</header>
+<a href="index.html">← Back to Home</a>
+
+
+<!-- ===== प्राचीन मंदिर ===== -->
+<div class="section-title">🛕 प्रसिद्ध प्राचीन मंदिर</div>
+
+<div class="mandir" onclick="info('काशी विश्वनाथ मंदिर')">
+  <div class="info">
+    <h3>काशी विश्वनाथ मंदिर (उत्तर प्रदेश)</h3>
+    <p>
+      देवता: भगवान शिव<br>
+      स्थान: वाराणसी<br>
+      इतिहास: 3000+ वर्ष पुराना<br>
+      महत्व: 12 ज्योतिर्लिंगों में से एक
+    </p>
+  </div>
+  <img src="https://www.livehindustan.com/lh-img/smart/img/2024/12/29/1200x900/9a146a4c-daa0-449f-8a69-355d38344ee5_1735470534365_1735470544371.jpg">
+</div>
+
+<div class="mandir" onclick="info('बृहदेश्वर मंदिर')">
+  <div class="info">
+    <h3>बृहदेश्वर मंदिर (तमिलनाडु)</h3>
+    <p>
+      निर्माता: राजा राजराजा चोल (1010 ई.)<br>
+      देवता: भगवान शिव<br>
+      विशेषता: UNESCO World Heritage Site
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjRmv0N4GxCn4Gg6HUjhgoZYPLWcGbi-td2w&s">
+</div>
+
+<div class="mandir" onclick="info('सोमनाथ मंदिर')">
+  <div class="info">
+    <h3>सोमनाथ मंदिर (गुजरात)</h3>
+    <p>
+      देवता: भगवान शिव<br>
+      महत्व: पहला ज्योतिर्लिंग<br>
+      इतिहास: कई बार ध्वस्त और पुनर्निर्मित
+    </p>
+  </div>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Somanath_mandir_%28cropped%29.jpg/250px-Somanath_mandir_%28cropped%29.jpg">
+</div>
+
+<div class="mandir" onclick="info('कोणार्क सूर्य मंदिर')">
+  <div class="info">
+    <h3>कोणार्क सूर्य मंदिर (ओडिशा)</h3>
+    <p>
+      निर्माण: 13वीं सदी<br>
+      देवता: सूर्य<br>
+      विशेषता: रथ के आकार का मंदिर
+    </p>
+  </div>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1200px-Konarka_Temple.jpg">
+</div>
+
+<div class="mandir" onclick="info('मीनाक्षी अम्मन मंदिर')">
+  <div class="info">
+    <h3>मीनाक्षी अम्मन मंदिर (तमिलनाडु)</h3>
+    <p>
+      देवता: देवी पार्वती एवं भगवान शिव<br>
+      विशेषता: रंगीन गोपुरम (टावर)
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTooIszP3BnoaXQLpC-i9PKXrcXIdgi7pVM9g&s">
+</div>
+
+<div class="mandir" onclick="info('जगन्नाथ मंदिर')">
+  <div class="info">
+    <h3>जगन्नाथ मंदिर (ओडिशा)</h3>
+    <p>
+      देवता: भगवान जगन्नाथ (कृष्ण)<br>
+      विशेष पर्व: रथ यात्रा
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeTetHTCzQBMqB3UxT7w3z4CvxPzRsnvy_Ag&s">
+</div>
+
+<!-- ===== आधुनिक मंदिर ===== -->
+<div class="section-title">🛕 नए / आधुनिक मंदिर</div>
+
+<div class="mandir" onclick="info('श्री राम मंदिर अयोध्या')">
+  <div class="info">
+    <h3>श्री राम मंदिर (अयोध्या, उत्तर प्रदेश)</h3>
+    <p>
+      निर्माण: 2020–2024<br>
+      देवता: भगवान राम<br>
+      महत्व: ऐतिहासिक एवं सांस्कृतिक धरोहर
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpmtyaYoepcrCOw9vG0n1x4eB2JbgLwaHoWg&s">
+</div>
+
+<div class="mandir" onclick="info('अक्षरधाम मंदिर दिल्ली')">
+  <div class="info">
+    <h3>अक्षरधाम मंदिर (दिल्ली)</h3>
+    <p>
+      निर्माता: BAPS<br>
+      निर्माण वर्ष: 2005<br>
+      विशेषता: आधुनिक भारतीय वास्तुकला
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHqbd9xmY8VnaFzRtyFge9vKi6TBPDdQpyIg&s">
+</div>
+
+<div class="mandir" onclick="info('ISKCON मंदिर')">
+  <div class="info">
+    <h3>ISKCON मंदिर</h3>
+    <p>
+      स्थान: वृंदावन, मयापुर, बेंगलुरु आदि<br>
+      देवता: भगवान कृष्ण<br>
+      स्थापना: 20वीं सदी
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS04f6atj-mddSaEiR8qzj3izndv5FhxXuhsg&s">
+</div>
+
+<!-- ===== ज्योतिर्लिंग ===== -->
+<div class="section-title">🔱 12 ज्योतिर्लिंग (संक्षेप)</div>
+
+<div class="mandir">
+  <div class="info">
+    <p>
+      सोमनाथ (गुजरात), मल्लिकार्जुन (आंध्र प्रदेश), महाकालेश्वर (उज्जैन),
+      ओंकारेश्वर (मध्य प्रदेश), केदारनाथ (उत्तराखंड), काशी विश्वनाथ (वाराणसी),
+      त्र्यंबकेश्वर (महाराष्ट्र), वैद्यनाथ (झारखंड), नागेश्वर (गुजरात),
+      रामेश्वरम (तमिलनाडु), भीमाशंकर (महाराष्ट्र), घृष्णेश्वर (महाराष्ट्र)
+    </p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Y4KEIvGR3Z-bakh16V-nJ-D5cYfcHJvtAQ&s">
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Places</title>
+<style>
+body{font-family:Arial;background:#ecf0f1;}
+h1{text-align:center;background:#2c3e50;color:white;padding:20px;}
+.card{
+  background:white;padding:15px;margin:15px;
+  border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.2);
+}
+</style>
+<script>
+function showPlace(name){
+  alert("Selected Place: " + name);
+}
+</script>
+</head>
+
+<body>
+  
+<h1>Country • State • City</h1>
+<a href="index.html">← Back to Home</a>
+
+<div class="card" onclick="showPlace('India')">Country: India</div>
+<div class="card" onclick="showPlace('Uttar Pradesh')">State: Uttar Pradesh</div>
+<div class="card" onclick="showPlace('Varanasi')">City: Varanasi</div>
+
+</body>
+</html>

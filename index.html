@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Bharat</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f2f2f2;}
+
+/* HEADER */
+header{
+  background:#1e272e;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+
+/* NAV */
+nav{
+  background:#f9b208;
+  padding:12px;
+  text-align:center;
+}
+nav a{
+  margin:10px;
+  text-decoration:none;
+  font-weight:bold;
+  color:#000;
+}
+
+/* HERO */
+.hero{
+  height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  background:
+  linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+  url("https://images.unsplash.com/photo-1548013146-72479768bada");
+  background-size:cover;
+}
+.hero h1{font-size:32px;}
+.hero button{
+  margin-top:20px;
+  padding:12px 30px;
+  font-size:18px;
+  background:#f9b208;
+  border:none;
+  cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+  text-align:center;
+  padding:20px;
+}
+.search-box input{
+  width:80%;
+  max-width:400px;
+  padding:10px;
+  font-size:16px;
+}
+
+/* DROPDOWN */
+.select-area{
+  text-align:center;
+  padding:20px;
+}
+select{
+  padding:10px;
+  margin:5px;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  padding:20px;
+}
+.gallery img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* ADMIN */
+.admin{
+  background:#fff;
+  padding:20px;
+  margin:20px;
+  border-radius:10px;
+}
+.admin input{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+
+/* HORROR */
+.horror{
+  background:black;
+  color:red;
+  text-align:center;
+  padding:20px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:#1e272e;
+  color:white;
+  text-align:center;
+  padding:12px;
+}
+</style>
+
+
+</head>
+
+<body>
+
+<button onclick="window.location.href='explore.html'">
+  Explore Now
+</button>
+
+
+<nav style="background:#f9b208;padding:12px;text-align:center;">
+  <a href="index.html">Home</a>
+  <a href="explore.html">Places</a>
+  <a href="mandir.html">Mandir</a>
+  <a href="forts.html">Forts</a>
+  <a href="horror.html">Horror</a>
+  <a href="rivers.html">Rivers</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Discover India Like Never Before</h1>
+  <button onclick="alert('Exploring Started!')">Explore Now</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+  <input type="text" id="search" placeholder="Search place...">
+  <br><br>
+  <button onclick="searchPlace()">Search</button>
+</div>
+
+<!-- COUNTRY STATE CITY -->
+<div class="select-area">
+  <select id="country" onchange="loadStates()">
+    <option value="">Select Country</option>
+  </select>
+
+  <select id="state" onchange="loadCities()">
+    <option value="">Select State</option>
+  </select>
+
+  <select id="city">
+    <option value="">Select City</option>
+  </select>
+</div>
+
+<div id="selectionResult" style="
+  text-align:center;
+  margin-top:15px;
+  font-size:16px;
+  font-weight:bold;
+  color:#1e272e;
+">
+  Selected: —
+</div>
+
+
+
+<!-- GALLERY -->
+<div class="gallery">
+  <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da">
+  <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b">
+  <img src="https://images.unsplash.com/photo-1548013146-72479768bada">
+  <img src="https://images.unsplash.com/photo-1602643163983-ed0babc39797">
+</div>
+
+
+<!-- ADMIN PANEL -->
+<div class="admin">
+  <h3>Admin Login</h3>
+  <input type="text" id="adminUser" placeholder="Username">
+  <input type="password" id="adminPass" placeholder="Password">
+  <button onclick="adminLogin()">Login</button>
+  <p><small>Demo: admin / 1234</small></p>
+</div>
+
+<!-- HORROR -->
+<div class="horror" onclick="playHorror()">
+  👻 Click for Horror Experience
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* SEARCH */
+  window.searchPlace = function(){
+    let q = document.getElementById("search").value;
+    alert("Searching for: " + q);
+  }
+
+  /* ADMIN */
+  window.adminLogin = function(){
+    let u = document.getElementById("adminUser").value;
+    let p = document.getElementById("adminPass").value;
+    if(u==="admin" && p==="1234"){
+      alert("Admin Login Successful");
+    }else{
+      alert("Invalid Admin Login");
+    }
+  }
+
+  /* HORROR */
+  window.playHorror = function(){
+    let audio = new Audio("https://www.soundjay.com/horror/sounds/horror-1.mp3");
+    audio.play();
+  }
+
+  const countrySelect = document.getElementById("country");
+  const stateSelect = document.getElementById("state");
+  const citySelect = document.getElementById("city");
+
+  /* LOAD COUNTRIES */
+  fetch("https://restcountries.com/v3.1/all")
+    .then(res => res.json())
+    .then(data => {
+      data.sort((a,b)=>a.name.common.localeCompare(b.name.common));
+      data.forEach(c => {
+        let opt = document.createElement("option");
+        opt.value = c.cca2;
+        opt.textContent = c.name.common;
+        countrySelect.appendChild(opt);
+      });
+    });
+
+  /* COUNTRY → STATES */
+  window.loadStates = function(){
+    stateSelect.innerHTML="<option>Select State</option>";
+    citySelect.innerHTML="<option>Select City</option>";
+
+    let countryCode = countrySelect.value;
+    if(!countryCode) return;
+
+    fetch(`https://countriesnow.space/api/v0.1/countries/states/q?iso2=${countryCode}`)
+      .then(res => res.json())
+      .then(data => {
+        if(data.data && data.data.states){
+          data.data.states.forEach(s=>{
+            let opt=document.createElement("option");
+            opt.value=s.name;
+            opt.textContent=s.name;
+            stateSelect.appendChild(opt);
+          });
+        }
+      });
+  }<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const countrySelect = document.getElementById("country");
+  const stateSelect = document.getElementById("state");
+  const citySelect = document.getElementById("city");
+  const result = document.getElementById("selectionResult");
+
+  function updateResult(){
+    const country = countrySelect.value 
+      ? countrySelect.options[countrySelect.selectedIndex].text 
+      : "";
+    const state = stateSelect.value || "";
+    const city = citySelect.value || "";
+
+    let text = "Selected: ";
+    if(country) text += country;
+    if(state) text += " → " + state;
+    if(city) text += " → " + city;
+
+    result.innerText = text;
+  }
+
+  countrySelect.addEventListener("change", updateResult);
+  stateSelect.addEventListener("change", updateResult);
+  citySelect.addEventListener("change", updateResult);
+
+});
+</script>
+
+
+  /* STATE → CITIES */
+  window.loadCities = function(){
+    citySelect.innerHTML="<option>Select City</option>";
+
+    let country =
+      countrySelect.options[countrySelect.selectedIndex].text;
+    let state = stateSelect.value;
+
+    fetch("https://countriesnow.space/api/v0.1/countries/state/cities",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({ country, state })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+      data.data.forEach(city=>{
+        let opt=document.createElement("option");
+        opt.textContent=city;
+        citySelect.appendChild(opt);
+      });
+    });
+  }
+
+});
+</script>
+
+
+<footer>
+  © 2025 Explore Bharat
+</footer>
+
+</body>
+</html>
